@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chemistry ITS – Molar Mass Calculator</title>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #4fc3f7;
+            --success: #4caf50;
+            --error: #f44336;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        .sidebar h2 {
+            color: var(--secondary);
+            margin-top: 0;
+            font-size: 1.4rem;
+            border-bottom: 1px solid var(--light);
+            padding-bottom: 10px;
+        }
+
+        .sidebar table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        .sidebar th {
+            text-align: center;
+            padding: 8px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .sidebar td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+        .sidebar tr:nth-child(even) {
+            background: rgba(74, 111, 165, 0.05);
+        }
+
+        .main {
+            margin-left: 280px;
+            padding: 40px;
+            width: calc(100% - 280px);
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .card h1 {
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background: var(--secondary);
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .message.ok {
+            background: rgba(76, 175, 80, 0.2);
+            color: var(--success);
+        }
+
+        .message.err {
+            background: rgba(244, 67, 54, 0.2);
+            color: var(--error);
+        }
+
+        .hint {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(25, 118, 210, 0.1);
+            border-radius: var(--border-radius);
+            color: var(--secondary);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .result-details {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            background: #fff8e1;
+            border: 1px solid #ffecb3;
+        }
+
+        .result-details h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #ff8f00;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .result-details p {
+            margin: 4px 0;
+            text-align: center;
+        }
+
+        .debug {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>Element Molar Masses</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Name</th>
+                        <th>Molar Mass (g/mol)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>H</td><td>Hydrogen</td><td>1.008</td></tr>
+                    <tr><td>B</td><td>Boron</td><td>10.81</td></tr>
+                    <tr><td>C</td><td>Carbon</td><td>12.01</td></tr>
+                    <tr><td>N</td><td>Nitrogen</td><td>14.01</td></tr>
+                    <tr><td>O</td><td>Oxygen</td><td>16.00</td></tr>
+                    <tr><td>Na</td><td>Sodium</td><td>22.99</td></tr>
+                    <tr><td>Mg</td><td>Magnesium</td><td>24.31</td></tr>
+                    <tr><td>Al</td><td>Aluminum</td><td>26.98</td></tr>
+                    <tr><td>P</td><td>Phosphorus</td><td>30.97</td></tr>
+                    <tr><td>S</td><td>Sulfur</td><td>32.07</td></tr>
+                    <tr><td>Cl</td><td>Chlorine</td><td>35.45</td></tr>
+                    <tr><td>K</td><td>Potassium</td><td>39.10</td></tr>
+                    <tr><td>Ca</td><td>Calcium</td><td>40.08</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="main">
+            <div class="card">
+                <h1>Molar Mass Calculator</h1>
+
+                <form method="post">
+                    <label for="compound">Choose compound:</label>
+                    <select id="compound" name="compound" required>
+                        <option value="">-- select compound --</option>
+                        {% for cname in compound_names %}
+                        <option value="{{ cname }}" {% if selected_compound == cname %}selected{% endif %}>
+                            {{ cname }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <label for="answer">Your molar mass (g/mol):</label>
+                    <input type="number" step="0.01" id="answer" name="answer"
+                           value="{{ student_answer }}" required>
+
+                    <button type="submit">Check Answer</button>
+                </form>
+
+                <div class="message {% if message_type %}{{ message_type }}{% endif %}">
+                    {% if message %}
+                        {{ message }}
+                    {% else %}
+                        Please select a compound and enter your answer.
+                    {% endif %}
+                </div>
+
+                <div class="hint">
+                    {% if hint %}
+                    <strong>Hint:</strong> {{ hint }}
+                    {% endif %}
+                </div>
+
+                <div class="result-details">
+                    {% if selected_compound and student_answer %}
+                    <h3>Result details</h3>
+                    <p><strong>Compound:</strong> {{ selected_compound }}</p>
+                    <p><strong>Your answer:</strong> {{ student_answer }} g/mol</p>
+                    {% if message_type == 'ok' and correct_value is not none %}
+                    <p><strong>Correct molar mass:</strong> {{ "%.2f"|format(correct_value) }} g/mol</p>
+                    {% endif %}
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>
