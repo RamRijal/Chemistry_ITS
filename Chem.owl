@@ -8,7 +8,6 @@
 
     <owl:Ontology rdf:about="http://example.org/chemITS"/>
 
-    <!-- Classes -->
     <owl:Class rdf:about="http://example.org/chemITS#Student"/>
     <owl:Class rdf:about="http://example.org/chemITS#Element"/>
     <owl:Class rdf:about="http://example.org/chemITS#Compound"/>
@@ -17,7 +16,6 @@
     <owl:Class rdf:about="http://example.org/chemITS#Feedback"/>
     <owl:Class rdf:about="http://example.org/chemITS#Hint"/>
 
-    <!-- Object properties -->
     <owl:ObjectProperty rdf:about="http://example.org/chemITS#student_attempted_problem">
         <rdfs:domain rdf:resource="http://example.org/chemITS#Student"/>
         <rdfs:range  rdf:resource="http://example.org/chemITS#MolarMassProblem"/>
@@ -53,7 +51,6 @@
         <rdfs:range  rdf:resource="http://example.org/chemITS#Hint"/>
     </owl:ObjectProperty>
 
-    <!-- Data properties -->
     <owl:DatatypeProperty rdf:about="http://example.org/chemITS#hasStudentName">
         <rdfs:domain rdf:resource="http://example.org/chemITS#Student"/>
         <rdfs:range  rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
@@ -104,15 +101,11 @@
         <rdfs:range  rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
     </owl:DatatypeProperty>
 
-    <!-- Individuals -->
-
-    <!-- Student -->
     <chemITS:Student rdf:about="http://example.org/chemITS#student_JohnDoe">
         <chemITS:hasStudentName>John Doe</chemITS:hasStudentName>
         <chemITS:hasStudentAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</chemITS:hasStudentAge>
     </chemITS:Student>
 
-    <!-- Elements: H, O, C, S, Cl -->
     <chemITS:Element rdf:about="http://example.org/chemITS#Hydrogen">
         <chemITS:hasSymbol>H</chemITS:hasSymbol>
         <chemITS:hasAtomicMass rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.008</chemITS:hasAtomicMass>
@@ -138,23 +131,18 @@
         <chemITS:hasAtomicMass rdf:datatype="http://www.w3.org/2001/XMLSchema#double">35.45</chemITS:hasAtomicMass>
     </chemITS:Element>
 
-    <!-- Compounds -->
-
-    <!-- Water H2O -->
     <chemITS:Compound rdf:about="http://example.org/chemITS#Water">
         <chemITS:formulaString>H2O</chemITS:formulaString>
         <chemITS:compound_has_element rdf:resource="http://example.org/chemITS#Hydrogen"/>
         <chemITS:compound_has_element rdf:resource="http://example.org/chemITS#Oxygen"/>
     </chemITS:Compound>
 
-    <!-- Carbon dioxide CO2 -->
     <chemITS:Compound rdf:about="http://example.org/chemITS#CarbonDioxide">
         <chemITS:formulaString>CO2</chemITS:formulaString>
         <chemITS:compound_has_element rdf:resource="http://example.org/chemITS#Carbon"/>
         <chemITS:compound_has_element rdf:resource="http://example.org/chemITS#Oxygen"/>
     </chemITS:Compound>
 
-    <!-- Sulfuric acid H2SO4 -->
     <chemITS:Compound rdf:about="http://example.org/chemITS#SulfuricAcid">
         <chemITS:formulaString>H2SO4</chemITS:formulaString>
         <chemITS:compound_has_element rdf:resource="http://example.org/chemITS#Hydrogen"/>
@@ -162,14 +150,12 @@
         <chemITS:compound_has_element rdf:resource="http://example.org/chemITS#Oxygen"/>
     </chemITS:Compound>
 
-    <!-- Hydrochloric acid HCl -->
     <chemITS:Compound rdf:about="http://example.org/chemITS#HydrochloricAcid">
         <chemITS:formulaString>HCl</chemITS:formulaString>
         <chemITS:compound_has_element rdf:resource="http://example.org/chemITS#Hydrogen"/>
         <chemITS:compound_has_element rdf:resource="http://example.org/chemITS#Chlorine"/>
     </chemITS:Compound>
 
-    <!-- Problems (one per compound, with correct molar mass) -->
     <chemITS:MolarMassProblem rdf:about="http://example.org/chemITS#problem_H2O_molar_mass">
         <chemITS:problem_involves_compound rdf:resource="http://example.org/chemITS#Water"/>
         <chemITS:correctMolarMass rdf:datatype="http://www.w3.org/2001/XMLSchema#double">18.02</chemITS:correctMolarMass>
@@ -190,7 +176,6 @@
         <chemITS:correctMolarMass rdf:datatype="http://www.w3.org/2001/XMLSchema#double">36.46</chemITS:correctMolarMass>
     </chemITS:MolarMassProblem>
 
-    <!-- One sample attempt only for H2O (others can be added similarly) -->
     <chemITS:Attempt rdf:about="http://example.org/chemITS#attempt1">
         <chemITS:attempt_by_student rdf:resource="http://example.org/chemITS#student_JohnDoe"/>
         <chemITS:studentAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#double">36.0</chemITS:studentAnswer>
